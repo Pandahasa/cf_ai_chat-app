@@ -12,10 +12,42 @@
 	],
 	"assets": {
 		// The path to the directory containing the `index.html` file to be served at `/`
-		"directory": "./public"
+		"directory": "./static"
 	},
 	"observability": {
 		"enabled": true
+	},
+	/**
+	 * Durable Objects
+	 * Durable Objects provide low-latency coordination and consistent storage for the Workers platform.
+	 * https://developers.cloudflare.com/durable-objects/
+	 */
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "CHAT_HISTORY",
+				"class_name": "ChatHistory"
+			}
+		]
+	},
+	/**
+	 * Durable Objects Migrations
+	 * Required for creating new Durable Object classes
+	 * https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/
+	 */
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["ChatHistory"]
+		}
+	],
+	/**
+	 * Workers AI Binding
+	 * Provides access to Cloudflare's AI models for inference
+	 * https://developers.cloudflare.com/workers-ai/
+	 */
+	"ai": {
+		"binding": "AI"
 	}
 	/**
 	 * Smart Placement
